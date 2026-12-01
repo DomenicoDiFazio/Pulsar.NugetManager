@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
-	<Version>1.0.10</Version>
+	<Version>1.0.11</Version>
 	<FileVersion>$(Version)</FileVersion>
 	<PackageReleaseNotes>
 		20261123 Rel 1.0.0 Versione Iniziale
@@ -19,6 +19,7 @@
 		20261127 Rel 1.0.8 Aggiunti miglioramenti grafici nel menù laterale sinistro e cambiato il font dei testi.
 		20261127 Rel 1.0.9 Aggiunte singole icone per i sottomenù del menù laterale sinistro e aggiornata le card Azure DevOps e Solution Migrator con l'indicazione della sezione che si apre cliccando
 		20261127 Rel 1.0.10 Aggiunto il pulsante in alto a sinistra per nascondere e far riapparire il menu laterale su tutte le pagine
+		20261201 Rel 1.0.11 Aggiunta la sezione Breadcrumb in alto a sinistra per indicare la sezione corrente e la possibilità di tornare indietro di una sezione cliccando sul nome della sezione precedente
 	</PackageReleaseNotes>
 	  
   </PropertyGroup>

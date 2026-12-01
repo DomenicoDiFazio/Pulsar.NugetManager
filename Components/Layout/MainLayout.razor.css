@@ -1,29 +1,43 @@
 ﻿.layout-container {
     display: grid;
     grid-template-columns: 260px 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
+        "sidebar topbar"
         "sidebar content"
         "sidebar footer";
     height: 100vh;
     background-color: #f4f6f9;
-    transition: grid-template-columns 0.28s ease;
 }
 
-    .layout-container.sidebar-collapsed {
-        grid-template-columns: 0px 1fr;
+.top-bar {
+    grid-area: topbar;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 30px;
+    background-color: #001529;
+    color: white;
+    border-bottom: 1px solid #0f2745;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: padding-left 0.28s ease;
+}
+
+.layout-container.sidebar-collapsed {
+    grid-template-columns: 0px 1fr;
+}
+
+    .layout-container.sidebar-collapsed .sidebar {
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: none;
     }
 
-        .layout-container.sidebar-collapsed .sidebar {
-            opacity: 0;
-            pointer-events: none;
-            box-shadow: none;
-        }
-
-        .layout-container.sidebar-collapsed .content,
-        .layout-container.sidebar-collapsed .content-home {
-            padding-left: 68px;
-        }
+    .layout-container.sidebar-collapsed .top-bar,
+    .layout-container.sidebar-collapsed .content,
+    .layout-container.sidebar-collapsed .content-home {
+        padding-left: 68px;
+    }
 
 .sidebar {
     grid-area: sidebar;
@@ -58,21 +72,21 @@
     transition: left 0.28s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-    .sidebar-toggle-btn:hover {
+.sidebar-toggle-btn:hover {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.sidebar-toggle-btn.collapsed {
+    left: 16px;
+    background-color: #1e293b;
+    border-color: rgba(30, 41, 59, 0.25);
+}
+
+    .sidebar-toggle-btn.collapsed:hover {
         background-color: #0d6efd;
         border-color: #0d6efd;
     }
-
-    .sidebar-toggle-btn.collapsed {
-        left: 16px;
-        background-color: #1e293b;
-        border-color: rgba(30, 41, 59, 0.25);
-    }
-
-        .sidebar-toggle-btn.collapsed:hover {
-            background-color: #0d6efd;
-            border-color: #0d6efd;
-        }
 
 .application-title {
     padding: 20px 62px 20px 25px;
@@ -132,9 +146,9 @@
     cursor: pointer;
 }
 
-    .menu-group:hover {
-        background-color: #334155;
-    }
+.menu-group:hover {
+    background-color: #334155;
+}
 
 .submenu {
     display: flex;
@@ -188,10 +202,10 @@
     transition: all 0.2s ease;
 }
 
-    .navigation-menu ::deep .nav-item:hover {
-        background-color: #334155;
-        color: white;
-    }
+.navigation-menu ::deep .nav-item:hover {
+    background-color: #334155;
+    color: white;
+}
 
 .navigation-menu ::deep .submenu-item {
     display: flex;
@@ -203,30 +217,30 @@
     font-size: 13px;
 }
 
-    .navigation-menu ::deep .submenu-item:hover {
-        background-color: #334155;
-        color: white;
+.navigation-menu ::deep .submenu-item:hover {
+    background-color: #334155;
+    color: white;
+}
+
+    .navigation-menu ::deep .nav-item:hover .nav-icon,
+    .navigation-menu ::deep .submenu-item:hover .submenu-icon {
+        opacity: 1;
     }
 
-        .navigation-menu ::deep .nav-item:hover .nav-icon,
-        .navigation-menu ::deep .submenu-item:hover .submenu-icon {
-            opacity: 1;
-        }
+/* ---------- Voce attiva ---------- */
 
-    /* ---------- Voce attiva ---------- */
+.navigation-menu ::deep .nav-item.active,
+.navigation-menu ::deep .submenu-item.active {
+    background-color: #334155;
+    color: white;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #0d6efd;
+}
 
-    .navigation-menu ::deep .nav-item.active,
-    .navigation-menu ::deep .submenu-item.active {
-        background-color: #334155;
-        color: white;
-        font-weight: 600;
-        box-shadow: inset 3px 0 0 #0d6efd;
-    }
-
-        .navigation-menu ::deep .nav-item.active .nav-icon,
-        .navigation-menu ::deep .submenu-item.active .submenu-icon {
-            opacity: 1;
-        }
+.navigation-menu ::deep .nav-item.active .nav-icon,
+.navigation-menu ::deep .submenu-item.active .submenu-icon {
+    opacity: 1;
+}
 
 /* ---------- Gruppo attivo (contiene la pagina corrente) ---------- */
 

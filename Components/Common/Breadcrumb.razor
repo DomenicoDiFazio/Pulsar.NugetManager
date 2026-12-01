@@ -1,0 +1,78 @@
+﻿@implements IDisposable
+@inject NavigationManager Navigation
+
+<nav class="crumbs" aria-label="Percorso">
+
+    @if (CurrentPath.Length == 0)
+    {
+        <span class="crumb-current crumb-home">
+            <img class="crumb-icon" src="images/icon-home.svg" alt="" />
+            Home
+        </span>
+    }
+    else
+    {
+        <a href="/" class="crumb-link crumb-home">
+            <img class="crumb-icon" src="images/icon-home.svg" alt="" />
+            Home
+        </a>
+
+        @if (Routes.TryGetValue(CurrentPath, out var items))
+        {
+            @for (var i = 0; i < items.Length; i++)
+            {
+                <span class="crumb-sep">›</span>
+
+                @if (i == items.Length - 1)
+                {
+                    <span class="crumb-current" aria-current="page">@items[i]</span>
+                }
+                else
+                {
+                    <span class="crumb-group">@items[i]</span>
+                }
+            }
+        }
+    }
+
+</nav>
+
+@code {
+
+    private static readonly Dictionary<string, string[]> Routes =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["scan"] = ["DLL Scanner"],
+            ["package-create"] = ["NuGet Package Creator"],
+
+            ["azure-devops"] = ["Azure DevOps", "Azure DevOps Configuration"],
+            ["azure-artifacts"] = ["Azure DevOps", "Azure Artifacts Browser"],
+            ["package-upload"] = ["Azure DevOps", "Package Upload"],
+
+            ["solution-analyzer"] = ["Solution Migrator", "Solution Analyzer"],
+            ["package-matching"] = ["Solution Migrator", "Package Matching"],
+            ["migration-preview"] = ["Solution Migrator", "Migration Preview"],
+            ["migration-engine"] = ["Solution Migrator", "Migration Engine"]
+        };
+
+    private string CurrentPath =>
+        Navigation.ToBaseRelativePath(Navigation.Uri)
+                  .Split('?', '#')[0]
+                  .TrimEnd('/');
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender,
+        Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

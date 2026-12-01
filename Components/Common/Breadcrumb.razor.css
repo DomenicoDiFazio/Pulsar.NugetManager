@@ -1,0 +1,42 @@
+﻿.crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.crumb-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.crumb-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.crumb-link {
+    color: #7db4ff;
+    text-decoration: none;
+}
+
+.crumb-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.crumb-sep {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.crumb-group {
+    color: #cbd5e1;
+}
+
+.crumb-current {
+    color: white;
+    font-weight: 600;
+}
